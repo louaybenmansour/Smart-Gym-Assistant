@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+models/*.task
+# videos personnelles : ne pas publier sans l'accord des personnes filmees
+data/videos/*
+!data/videos/.gitkeep

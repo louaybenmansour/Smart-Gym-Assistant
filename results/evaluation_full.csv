@@ -1,0 +1,2 @@
+video,exercice,reps,reps_correctes,conditions,exercice_predit,reps_predites,correctes_predites,taux_detection,fps
+curl_01.mp4,curl,6,5,profil salle sombre,curl,6,5,1.0,38.1
