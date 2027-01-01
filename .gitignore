@@ -5,3 +5,11 @@ models/*.task
 # videos personnelles : ne pas publier sans l'accord des personnes filmees
 data/videos/*
 !data/videos/.gitkeep
+# extraits annotes : des personnes y sont reconnaissables
+demo/
+# rapport et presentation : remis separement
+docs/rapport.*
+docs/presentation.*
+docs/figures/*
+!docs/figures/interface.png
+!docs/figures/courbe_squat.png

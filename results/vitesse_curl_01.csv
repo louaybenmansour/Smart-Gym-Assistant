@@ -1,0 +1,4 @@
+configuration,images_par_seconde
+"full, sans lissage",41.2
+"full, avec lissage",44.0
+"lite, avec lissage",60.6

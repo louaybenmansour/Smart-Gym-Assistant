@@ -2,6 +2,8 @@
 
 Projet semestriel n°4, sujet 5 (Landmark Tracking), application 2.2.
 
+Réalisé par **Louay Ben Mansour**, 5ᵉ année Génie Informatique (DS), 2026/2027.
+
 
 Coach sportif virtuel : à partir d'une vidéo ou de la webcam, l'application reconnaît
 l'exercice, compte les répétitions et signale les erreurs d'exécution.
@@ -31,8 +33,18 @@ Le modèle de pose est téléchargé automatiquement au premier lancement.
 streamlit run app.py                                             # interface
 python analyser.py ma_video.mp4 --sortie results/annotee.mp4     # sans interface
 python evaluer.py                                                # évaluation
+python robustesse.py                                             # test de robustesse
 python -m pytest                                                 # tests
 ```
+
+## Résultats
+
+Sur 8 vidéos réelles : exercice reconnu 8/8, 32 répétitions comptées sur 33. Détails et limites
+dans la [documentation technique](docs/documentation.md).
+
+![Interface pendant l'analyse d'un squat](docs/figures/interface.png)
+
+_Vidéo analysée : Your Move, Wikimedia Commons, CC BY-SA 4.0._
 
 ## Conseils pour filmer
 
@@ -50,6 +62,7 @@ python -m pytest                                                 # tests
 - `gym/compteur.py` : machine à états du comptage
 - `gym/coach.py` : assemblage de la chaîne
 - `docs/documentation.md` : documentation technique
+- `data/SOURCES.md` : origine et licence des vidéos
 
 ## Reproduire l'évaluation
 

@@ -1,7 +1,5 @@
 # Documentation technique
 
-Les passages _À COMPLÉTER_ dépendent de nos vidéos et de nos mesures.
-
 ## 1. Problématique
 
 Une personne qui s'entraîne seule n'a pas de retour sur ses mouvements et perd facilement le
@@ -48,33 +46,51 @@ haut est compté, mais signalé comme incorrect.
 
 ## 4. Données
 
-_À COMPLÉTER : nombre de vidéos, personnes, lieux, angles de vue, éclairage, accord des
-personnes filmées._
+Huit vidéos réelles, 33 répétitions, listées dans [data/annotations.csv](../data/annotations.csv).
+Sources et licences : [data/SOURCES.md](../data/SOURCES.md).
 
-Les vidéos sont séparées en deux groupes : réglage des seuils et test. Les seuils ne sont plus
-modifiés après le passage sur le groupe de test.
+Les seuils étaient fixés avant l'analyse de ces vidéos, sauf `curl_01`, vue pendant le
+développement. Ils n'ont pas été modifiés ensuite.
 
 ## 5. Évaluation
 
-Mesures : taux de reconnaissance, erreur absolue moyenne (MAE) du comptage, comptage exact et à
-une répétition près, MAE des répétitions correctes, images par seconde.
+| Configuration | Exercice reconnu | Répétitions | MAE comptage | Comptage exact |
+|---|---|---|---|---|
+| full, sans lissage (baseline) | 8/8 | 32/33 | 0,12 | 7/8 |
+| full, avec lissage (retenue) | 8/8 | 32/33 | 0,12 | 7/8 |
+| lite, avec lissage | 8/8 | 30/33 | 0,38 | 5/8 |
 
-| Configuration | Reconnaissance | MAE comptage | Exact | À ±1 | Images/s |
-|---|---|---|---|---|---|
-| full, sans lissage (baseline) | _À COMPLÉTER_ | | | | |
-| full, avec lissage | _À COMPLÉTER_ | | | | |
-| lite, avec lissage | _À COMPLÉTER_ | | | | |
+MAE : erreur absolue moyenne, en répétitions par vidéo.
 
-_À COMPLÉTER : analyse des erreurs, vidéo par vidéo._
+![Angle du genou pendant quatre squats](figures/courbe_squat.png)
+
+### Robustesse
+
+Les huit vidéos sont dégradées artificiellement puis réanalysées (`robustesse.py`).
+
+| Variante | Exercice reconnu | Répétitions | MAE comptage |
+|---|---|---|---|
+| Originale | 8/8 | 32/33 | 0,12 |
+| Miroir | 8/8 | 32/33 | 0,12 |
+| Sombre | 8/8 | 30/33 | 0,38 |
+| Basse résolution | 8/8 | 33/33 | 0,25 |
+| Bruit | 8/8 | 32/33 | 0,38 |
+
+Un total de 33/33 peut cacher des écarts qui se compensent : la MAE est plus fiable.
+
+### Analyse des erreurs
+
+- **Changement de plan (`developpe_w2`)** : une répétition est manquée pendant un gros plan.
+- **Extension jugée incomplète (`developpe_w2`)** : la perspective réduit l'angle 2D du coude.
+- **Exercice hors liste (`gym1`)** : six élévations frontales de face sont comptées comme des curls.
+- **Fin de série (`curl_01`)** : se pencher pour reposer la barre est pris pour un balancement.
 
 ## 6. Limites connues
 
 - Les angles 2D dépendent du point de vue : un squat vu de face paraît moins profond.
+- L'évaluation repose sur huit vidéos seulement, dont une pour le curl et une pour la pompe.
 - Une seule personne est suivie.
 - Un exercice hors de la liste peut être confondu avec un exercice proche.
 - Les seuils sont les mêmes pour toutes les morphologies.
 - Les conseils ne remplacent pas l'avis d'un professionnel.
 
-## 7. Contributions
-
-_À COMPLÉTER : travail de chaque membre, outils et sources utilisés._
