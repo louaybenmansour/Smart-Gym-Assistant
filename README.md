@@ -8,6 +8,8 @@ Réalisé par **Louay Ben Mansour**, 5ᵉ année Génie Informatique (DS), 2026/
 Coach sportif virtuel : à partir d'une vidéo ou de la webcam, l'application reconnaît
 l'exercice, compte les répétitions et signale les erreurs d'exécution.
 
+**[Voir la vidéo de démonstration](https://drive.google.com/file/d/1osLhODHdwDzfCHFRBS0ZTQ6RlgJiVaI8/view?usp=sharing)**
+
 | Exercice | Mesure suivie | Erreurs signalées |
 |---|---|---|
 | Squat | angle du genou | profondeur, buste penché, genoux rentrants (vue de face) |
